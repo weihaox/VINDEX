@@ -183,7 +183,7 @@ accelerate launch --num_processes=1 --num_machines=1 --gpu_ids='0' src/train_dc.
 ## TODO
 - [x] Release inference scripts and pretrained checkpoints.
 - [x] Update training scripts.
-- [] Update benchmark and evaluation scripts.
+- [ ] Update benchmark and evaluation scripts.
 
 ## Acknowledgements
 
@@ -193,7 +193,7 @@ The following highlights a series of our works on multimodal brain decoding and 
 
 - **[DREAM](https://weihaox.github.io/DREAM)**: mirrors pathways in the human visual system for stimulus reconstruction.
 - **[UMBRAE](https://weihaox.github.io/UMBRAE)**: interprets brain activations into multimodal explanations with task-specific MLLM prompting.
-- **[BASIC](https://weihaox.github.io/BASIC)**: provides interpretable, multigranular, and neuroscience-aligned benchmarking for brain visual decoding.
+- **[BASIC](https://weihaox.github.io/BASIC)**: provides interpretable and multigranular benchmarking for brain visual decoding.
 
 ## Citation
 
