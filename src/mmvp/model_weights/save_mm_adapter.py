@@ -1,0 +1,89 @@
+# !/usr/bin/env python
+# -*- coding: utf-8 -*-
+'''
+@File    :   save_mm_adapter.py
+@Time    :   2025/02/17 11:34:52
+@Author  :   Weihao Xia
+@Version :   2.0
+@Desc    :   save mm_projector.bin from mmvp mof model
+             v1: 2024/01/26 23:59:52 /home/wx258/project/shikra/model_weights/save_mm_adapter.py
+             python save_mm_adapter.py --model_path 'mof-llava-v1.5-13b' --output 'mof-llava-v1.5-13b/mm_projector.bin'
+'''
+
+import os
+import re
+import sys
+import json
+import argparse
+from pathlib import Path
+from collections import defaultdict
+
+import torch
+import torch.nn as nn
+
+sys.path.append(str(Path(__file__).parent.parent.parent)) 
+from model.multimodal_projector.builder import build_vision_projector
+
+def parse_args():
+    parser = argparse.ArgumentParser(description='Extract MMProjector weights')
+    parser.add_argument('--model_path', type=str, help='model folder')
+    parser.add_argument('--output', type=str, help='output file')
+    parser.add_argument('--mm_projector_type', type=str, default='mlp2x_gelu', help='type of mm_projector')
+    parser.add_argument('--mm_hidden_size', type=int, default=1024, help='hidden size of mm_projector')
+    parser.add_argument('--hidden_size', type=int, default=5120, help='hidden size of mm_projector')
+    args = parser.parse_args()
+    return args
+
+if __name__ == '__main__':
+    args = parse_args()
+
+    keys_to_match = ['mm_projector']
+    ckpt_to_key = defaultdict(list)
+    try:
+        model_indices = json.load(open(os.path.join(args.model_path, 'pytorch_model.bin.index.json')))
+        for k, v in model_indices['weight_map'].items():
+            if any(key_match in k for key_match in keys_to_match):
+                ckpt_to_key[v].append(k)
+    except FileNotFoundError:
+        # Smaller models or model checkpoints saved by DeepSpeed.
+        v = 'pytorch_model.bin'
+        for k in torch.load(os.path.join(args.model_path, v), map_location='cpu').keys():
+            if any(key_match in k for key_match in keys_to_match):
+                ckpt_to_key[v].append(k)
+
+    loaded_weights = {}
+
+    for ckpt_name, weight_keys in ckpt_to_key.items():
+        ckpt = torch.load(os.path.join(args.model_path, ckpt_name), map_location='cpu', weights_only=True)
+        for k in weight_keys:
+            loaded_weights[k] = ckpt[k]
+
+    torch.save(loaded_weights, args.output)
+    print("Saved mm_projector.bin to", args.output)
+
+    # check if the saved mm_projector.bin is the same as the mm_projector in the model
+
+    print("Build mm_projector model and Load the saved mm_projector.bin to check weights")
+    clip_mm_projector = build_vision_projector(args)
+    dino_mm_projector = build_vision_projector(args)
+
+    pretrain_mm_mlp_adapter = args.output
+    if pretrain_mm_mlp_adapter is not None:
+        mm_projector_weights = torch.load(pretrain_mm_mlp_adapter, map_location='cpu', weights_only=True)
+        def get_w(weights, keyword):
+            return {k.split(keyword + '.')[1]: v for k, v in weights.items() if keyword in k}
+        clip_mm_projector.load_state_dict(get_w(mm_projector_weights, 'mm_projector'))
+
+    compare = clip_mm_projector.state_dict()["weight"]=get_w(mm_projector_weights, 'mm_projector')
+    print({key: compare[key].all() for key in compare})
+    
+    pretrain_dino_mm_mlp_adapter = args.output
+    if pretrain_dino_mm_mlp_adapter is not None:
+        dino_mm_projector_weights = torch.load(pretrain_dino_mm_mlp_adapter, map_location='cpu', weights_only=True)
+        def get_w(weights, keyword):
+            return {k.split(keyword + '.')[1]: v for k, v in weights.items() if keyword in k}
+        dino_mm_projector.load_state_dict(get_w(dino_mm_projector_weights, 'dino_mm_projector'))
+
+    compare = dino_mm_projector.state_dict()["weight"]=get_w(dino_mm_projector_weights, 'dino_mm_projector')
+    print({key: compare[key].all() for key in compare})
+    print("Done")
