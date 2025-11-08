@@ -4,26 +4,31 @@
 
 <div>
     <a href='https://weihaox.github.io/' target='_blank'>Weihao Xia</a>&emsp;
-    <a href='https://sites.google.com/view/cengiz-oztireli-intro/home' target='_blank'>Cengiz Öztireli</a>&emsp;
+    <a href='https://sites.google.com/view/cengiz-oztireli-intro/home' target='_blank'>Cengiz Öztireli</a>
 </div>
 <div>
-    University of Cambridge&emsp;
+    University of Cambridge
 </div>
 
 <br/>
 
-<a href="https://pytorch.org/get-started/locally/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-ee4c2c?logo=pytorch&logoColor=white"></a>
-[![Paper](http://img.shields.io/badge/Paper-arxiv.2505.15755-B31B1B.svg)](https://arxiv.org/abs/2505.15755)
-[![Hugging Face](https://img.shields.io/badge/VINDEX-%F0%9F%A4%97%20Hugging%20Face-blue)](https://huggingface.co/datasets/weihaox/vindex)
+<p align="center">
+<!-- <a href="https://pytorch.org/get-started/locally/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-ee4c2c?logo=pytorch&logoColor=white"></a> -->
+<!-- <a href="https://arxiv.org/abs/2505.15755" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Paper-VINDEX" alt="Paper PDF"></a> -->
+<a href="https://iccv.thecvf.com/" target="_blank"><img src="https://img.shields.io/badge/ICCV-2025-4b96dc" alt="ICCV 2025"></a>
+<a href="https://arxiv.org/abs/2505.15755" target="_blank"><img src="https://img.shields.io/badge/arXiv-2505.15755-b31b1b" alt="arXiv"></a>
+<a href="https://weihaox.github.io/VINDEX" target="_blank"><img src="https://img.shields.io/badge/Project_Page-green" alt="Project Page"></a>
+<a href="https://huggingface.co/datasets/weihaox/vindex/tree/main" target="_blank"><img src="https://img.shields.io/badge/Hugging%20Face-blue" alt="Hugging Face"></a>
+</p>
 
 </div>
 
 <p>UMBRAE aligns brain activations with image features for zero-shot captioning and grounding. We further explore the impact of different image feature spaces on fine-grained multimodal decoding, drawing inspiration from prior MLLM research that uses diverse features. We also introduce a metric to effectively evaluate detailed open-vocabulary brain-based descriptions.</p>
 
 ## News :triangular_flag_on_post:
-- [2024/07/10] Codes and pretrained models are released.
-- [2024/06/26] VINDEX is accepted to [ICCV 2025](https://iccv.thecvf.com) at Hawaii.
-- [2025/05/21] Both <a href="https://weihaox.github.io/VINDEX">project</a> and <a href="https://arxiv.org/abs/2505.15755">arXiv</a> are available.
+- [2025/07/10] Codes and pretrained models are released.
+- [2025/06/26] VINDEX is accepted to [ICCV 2025](https://iccv.thecvf.com) at Hawaii.
+- [2025/05/21] Both <a href="https://weihaox.github.io/VINDEX">project</a> and <a href="https://arxiv.org/abs/2505.15755">preprint</a> are available.
 
 ## Method
 
@@ -177,13 +182,13 @@ accelerate launch --num_processes=1 --num_machines=1 --gpu_ids='0' src/train_dc.
 ```
 
 > [!CAUTION]
-> Training AF (SigLIP feature alignment) is not recommended — it is resource-intensive and typically leads to poor results, with the brain encoder often producing garbled or empty outputs.
+> Training AF (Dense SigLIP feature alignment) is not recommended — it is resource-intensive and typically leads to poor results, with the brain encoder often producing garbled or empty outputs.
 <!-- > It is not recommended to run the training of AF (SigLIP feature alignment), as it is time-consuming, GPU-intensive, and often results in unreliable outputs. In most cases, the trained brain encoder produces nonsensical results, such as garbled text or blank responses. -->
 
 ## TODO
 - [x] Release inference scripts and pretrained checkpoints.
 - [x] Update training scripts.
-- [ ] Update benchmark and evaluation scripts.
+- [x] Update benchmark and evaluation scripts.
 
 ## Acknowledgements
 
@@ -191,9 +196,9 @@ The codes are built upon [UMBRAE](https://github.com/weihaox/UMBRAE). The proces
 
 The following highlights a series of our works on multimodal brain decoding and benchmarking:
 
-- **[DREAM](https://weihaox.github.io/DREAM)**: mirrors pathways in the human visual system for stimulus reconstruction.
-- **[UMBRAE](https://weihaox.github.io/UMBRAE)**: interprets brain activations into multimodal explanations with task-specific MLLM prompting.
-- **[BASIC](https://weihaox.github.io/BASIC)**: provides interpretable and multigranular benchmarking for brain visual decoding.
+- **[DREAM](https://github.com/weihaox/DREAM)**: mirrors pathways in the human visual system for stimulus reconstruction.
+- **[UMBRAE](https://github.com/weihaox/UMBRAE)**: interprets brain activations into multimodal explanations with task-specific MLLM prompting.
+- **[BASIC](https://github.com/weihaox/BASIC)**: provides interpretable and multigranular benchmarking for brain visual decoding.
 
 ## Citation
 
